@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Interactive Confession</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+  body {
+    margin:0;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background: linear-gradient(135deg,#ff758c,#ff7eb3,#a18cd1);
+    font-family: "Segoe UI", Arial, sans-serif;
+    overflow:hidden;
+  }
+
+  .card {
+    background:rgba(255,255,255,0.95);
+    padding:48px;
+    border-radius:26px;
+    text-align:center;
+    box-shadow:0 25px 70px rgba(0,0,0,0.35);
+    max-width:460px;
+    position:relative;
+    z-index:2;
+    backdrop-filter: blur(6px);
+    animation: popIn 0.8s ease;
+  }
+
+  @keyframes popIn {
+    from {transform:scale(0.8); opacity:0;}
+    to {transform:scale(1); opacity:1;}
+  }
+
+  h2, h1 {
+    margin-bottom:25px;
+  }
+
+  h2 {
+    font-size:18px;
+    color:#444;
+  }
+
+  h1 {
+    font-size:24px;
+    color:#e11d48;
+    font-weight:700;
+  }
+
+  button {
+    padding:14px 28px;
+    margin:12px;
+    border:none;
+    border-radius:16px;
+    font-size:16px;
+    font-weight:700;
+    cursor:pointer;
+    transition:0.25s ease;
+  }
+
+  #yesBtn {
+    background:linear-gradient(135deg,#ff4d6d,#ff758c);
+    color:white;
+    box-shadow:0 10px 25px rgba(255,77,109,0.45);
+  }
+
+  #yesBtn:hover { transform:scale(1.15); }
+  #noBtn { background:#e5e7eb; color:#333; }
+  #noBtn:hover { transform:scale(1.05); }
+
+  .hidden { display:none; }
+  .flower {
+    position:fixed;
+    top:-30px;
+    font-size:24px;
+    animation: fall linear forwards;
+    pointer-events:none;
+    filter: drop-shadow(0 4px 6px rgba(0,0,0,0.25));
+  }
+  @keyframes fall {
+    to { transform: translateY(115vh) rotate(540deg); opacity:1; }
+  }
+</style>
+</head>
+<body>
+
+<div class="card" id="box">
+  <h2>Are you ready to see something special?</h2>
+  <button id="yesBtn">Yes</button>
+  <button id="noBtn">No</button>
+  <div id="msg" class="hidden"></div>
+</div>
+
+<script>
+const yes = document.getElementById('yesBtn');
+const no = document.getElementById('noBtn');
+const msg = document.getElementById('msg');
+
+no.addEventListener('mouseover', () => {
+  no.style.position = 'absolute';
+  no.style.left = Math.random()*320 + 'px';
+  no.style.top = Math.random()*240 + 'px';
+});
+
+yes.addEventListener('click', () => {
+  msg.innerHTML = '<h1>I love you like my sister or brother 💖</h1>';
+  msg.classList.remove('hidden');
+  startFlowers();
+});
+
+function startFlowers(){
+  for(let i=0;i<40;i++){
+    const f = document.createElement('div');
+    f.className = 'flower';
+    f.innerHTML = Math.random() > 0.5 ? '🌹' : '💖';
+    f.style.left = Math.random()*100 + 'vw';
+    f.style.animationDuration = (3+Math.random()*4)+'s';
+    f.style.fontSize = (18 + Math.random()*18) + 'px';
+    document.body.appendChild(f);
+    setTimeout(()=>f.remove(),7500);
+  }
+}
+</script>
+
+</body>
+</html>
